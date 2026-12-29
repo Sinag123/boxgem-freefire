@@ -1,1 +1,293 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoxGem FreeFire 💎</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#100b24;
+ color:white;
+ font-family:tahoma;
+}
+header{
+ text-align:center;
+ padding:25px;
+ background:linear-gradient(135deg,#47216d,#17102e);
+ border-bottom:2px solid #e8bb54;
+}
+.logo{font-size:48px}
+header h1{color:#ffd76b}
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px;
+ padding:15px;
+}
+nav button,.btn{
+ background:#eac15e;
+ color:#241333;
+ border:0;
+ border-radius:12px;
+ padding:12px 16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.container{max-width:950px;margin:auto;padding:15px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.product{
+ background:#24183f;
+ border:1px solid #60447f;
+ border-radius:17px;
+ padding:13px;
+ text-align:center;
+}
+.art{
+ height:110px;
+ display:grid;
+ place-items:center;
+ background:radial-gradient(circle,#7950bd,#21123e);
+ border-radius:12px;
+ font-size:50px;
+}
+.product h3{color:#ffd76b}
+.price{color:#eac15e}
+.page{display:none}
+.page.active{display:block}
+input{
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border-radius:10px;
+ border:1px solid #72558e;
+ background:#130d28;
+ color:white;
+}
+.box{
+ background:#24183f;
+ padding:18px;
+ border-radius:15px;
+ margin-top:15px;
+}
+.card{
+ direction:ltr;
+ text-align:center;
+ font-size:21px;
+ color:#ffd76b;
+ padding:15px;
+ border:1px dashed #ffd76b;
+ border-radius:12px;
+}
+.btn{width:100%;margin-top:12px}
+a{color:#ffd76b}
+@media(max-width:450px){
+ .grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">💎</div>
+ <h1>꧁ BoxGem FreeFire ꧂</h1>
+ <p>فروشگاه تخصصی جم فری فایر</p>
+</header>
+
+<nav>
+ <button onclick="showPage('home')">🏠 خانه</button>
+ <button onclick="showPage('shop')">💎 فروشگاه</button>
+ <button onclick="showPage('orders')">📦 سفارش‌ها</button>
+ <button onclick="showPage('support')">🎧 پشتیبانی</button>
+</nav>
+
+<div class="container">
+
+<section id="home" class="page active">
+ <div class="box" style="text-align:center">
+  <h2 style="color:#ffd76b">به BoxGem خوش آمدید!</h2>
+  <p>جم و پس فری فایر رو سریع و آسان سفارش بده.</p>
+  <button class="btn" onclick="showPage('shop')">ورود به فروشگاه 💎</button>
+ </div>
+</section>
+
+<section id="shop" class="page">
+ <h2>💎 انتخاب بسته</h2>
+ <div class="grid" id="products"></div>
+</section>
+
+<section id="checkout" class="page">
+ <div class="box">
+  <h2>🧾 ثبت سفارش</h2>
+  <p id="chosen"></p>
+
+  <label>نام مشتری</label>
+  <input id="customer" placeholder="نام شما">
+
+  <label>آیدی فری فایر (UID)</label>
+  <input id="uid" placeholder="آیدی بازی">
+
+  <h3 style="color:#ffd76b">💳 اطلاعات پرداخت</h3>
+
+  <p>نام صاحب کارت:</p>
+  <h3 id="holder">نام صاحب کارت</h3>
+
+  <p>شماره کارت:</p>
+  <div class="card" id="card">0000-0000-0000-0000</div>
+
+  <button class="btn" onclick="copyCard()">📋 کپی شماره کارت</button>
+
+  <p>بعد از واریز، عکس رسید را انتخاب کن:</p>
+  <input type="file" id="receipt" accept="image/*">
+
+  <button class="btn" onclick="submitOrder()">ثبت سفارش و ارسال رسید</button>
+  <p id="message"></p>
+  <button class="btn" onclick="showPage('shop')">بازگشت به فروشگاه</button>
+ </div>
+</section>
+
+<section id="orders" class="page">
+ <div class="box">
+  <h2>📦 سفارش‌های من</h2>
+  <div id="orderList">هنوز سفارشی ثبت نشده است.</div>
+ </div>
+</section>
+
+<section id="support" class="page">
+ <div class="box" style="text-align:center">
+  <h2>🎧 پشتیبانی</h2>
+  <p>برای پیگیری سفارش با ما در ارتباط باش.</p>
+  <a href="https://t.me/shap_gem" target="_blank">
+   <button class="btn">ارتباط با پشتیبانی</button>
+  </a>
+ </div>
+</section>
+
+</div>
+
+<script>
+const CARD_NUMBER="شماره کارت را وارد کن";
+const CARD_HOLDER="نام صاحب کارت را وارد کن";
+
+const RECEIPT_SERVER="آدرس سرور را اینجا وارد کن";
+const UPLOAD_SECRET="رمز مشترک سرور را وارد کن";
+
+const products=[
+ {name:"۱۰۰ جم",emoji:"💎",price:"قیمت به‌زودی"},
+ {name:"۲۱۰ جم",emoji:"💎💎",price:"قیمت به‌زودی"},
+ {name:"۵۰۰ جم",emoji:"💎💎💎",price:"قیمت به‌زودی"},
+ {name:"۱۰۰۰ جم",emoji:"👑💎",price:"قیمت به‌زودی"},
+ {name:"پس هفتگی",emoji:"🎫",price:"قیمت به‌زودی"},
+ {name:"پس ماهانه",emoji:"🏆",price:"قیمت به‌زودی"}
+];
+
+let selected=null;
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="orders")renderOrders();
+ window.scrollTo(0,0);
+}
+
+function renderProducts(){
+ document.getElementById("products").innerHTML=products.map((p,i)=>`
+ <div class="product">
+  <div class="art">${p.emoji}</div>
+  <h3>${p.name}</h3>
+  <p class="price">${p.price}</p>
+  <button class="btn" onclick="chooseProduct(${i})">انتخاب سفارش</button>
+ </div>`).join("");
+}
+
+function chooseProduct(i){
+ selected=products[i];
+ document.getElementById("chosen").innerText="محصول انتخابی: "+selected.name;
+ document.getElementById("card").innerText=CARD_NUMBER;
+ document.getElementById("holder").innerText=CARD_HOLDER;
+ document.getElementById("customer").value="";
+ document.getElementById("uid").value="";
+ document.getElementById("receipt").value="";
+ document.getElementById("message").innerText="";
+ showPage("checkout");
+}
+
+function copyCard(){
+ navigator.clipboard.writeText(CARD_NUMBER)
+ .then(()=>alert("شماره کارت کپی شد"))
+ .catch(()=>alert("شماره کارت را دستی کپی کن"));
+}
+
+function getOrders(){
+ return JSON.parse(localStorage.getItem("boxgem_orders")||"[]");
+}
+
+function renderOrders(){
+ let orders=getOrders();
+ document.getElementById("orderList").innerHTML=orders.length?
+ orders.map(o=>`<div class="box">
+ <b>${o.code}</b><br>
+ محصول: ${o.product}<br>
+ UID: ${o.uid}<br>
+ وضعیت: ${o.status}
+ </div>`).join(""):"هنوز سفارشی ثبت نشده است.";
+}
+
+async function submitOrder(){
+ const customer=document.getElementById("customer").value.trim();
+ const uid=document.getElementById("uid").value.trim();
+ const file=document.getElementById("receipt").files[0];
+ const msg=document.getElementById("message");
+
+ if(!customer||!uid||!file){
+  msg.innerText="نام، UID و عکس رسید را وارد کن.";
+  return;
+ }
+
+ const code="BG"+Date.now().toString().slice(-8);
+ const order={
+  code:code,
+  product:selected.name,
+  uid:uid,
+  customer:customer,
+  status:"در انتظار بررسی"
+ };
+
+ let orders=getOrders();
+ orders.push(order);
+ localStorage.setItem("boxgem_orders",JSON.stringify(orders));
+
+ if(RECEIPT_SERVER.startsWith("http")){
+  try{
+   const data=new FormData();
+   data.append("secret",UPLOAD_SECRET);
+   data.append("order_id",code);
+   data.append("customer_name",customer);
+   data.append("ff_uid",uid);
+   data.append("product",selected.name);
+   data.append("photo",file);
+
+   const response=await fetch(RECEIPT_SERVER,{method:"POST",body:data});
+   if(!response.ok)throw new Error();
+   msg.innerText="رسید با موفقیت برای ادمین ارسال شد. کد: "+code;
+  }catch(e){
+   msg.innerText="ارسال خودکار انجام نشد. با پشتیبانی تماس بگیر. کد: "+code;
+  }
+ }else{
+  msg.innerText="سفارش ثبت شد؛ برای ارسال رسید با پشتیبانی تماس بگیر. کد: "+code;
+ }
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
