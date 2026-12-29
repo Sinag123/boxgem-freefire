@@ -1,10 +1,14 @@
+
 import os
 import httpx
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 ADMIN_CHAT_ID = os.getenv("ADMIN_CHAT_ID", "")
+SHOP_URL = "https://sinag123.github.io/boxgem-freefire/"
+WEBHOOK_URL = "https://boxgem-freefire.onrender.com/telegram-webhook"
+
 app = FastAPI()
 
 app.add_middleware(
@@ -14,9 +18,44 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+async def telegram(method, data):
+    async with httpx.AsyncClient(timeout=45) as client:
+        response = await client.post(
+            f"https://api.telegram.org/bot{BOT_TOKEN}/{method}",
+            json=data
+        )
+        return response.json()
+
+@app.on_event("startup")
+async def setup_webhook():
+    if BOT_TOKEN:
+        await telegram("setWebhook", {"url": WEBHOOK_URL})
+
 @app.get("/")
 async def home():
     return {"ok": True, "service": "BoxGem"}
+
+@app.post("/telegram-webhook")
+async def telegram_webhook(request: Request):
+    update = await request.json()
+    message = update.get("message", {})
+    chat = message.get("chat", {})
+    text = message.get("text", "")
+
+    if text == "/start" and chat.get("id"):
+        await telegram("sendMessage", {
+            "chat_id": chat["id"],
+            "text": "💎 به فروشگاه BoxGem FreeFire خوش آمدی!\n\nبرای خرید جم و پس فری فایر روی دکمه زیر بزن ❤️",
+            "reply_markup": {
+                "keyboard": [[{
+                    "text": "🛍️ باز کردن فروشگاه",
+                    "web_app": {"url": SHOP_URL}
+                }]],
+                "resize_keyboard": True
+            }
+        })
+
+    return {"ok": True}
 
 @app.post("/receipt")
 async def receipt(
@@ -60,3 +99,4 @@ async def receipt(
         raise HTTPException(502, "Telegram delivery failed")
 
     return {"ok": True, "order_id": order_id}
+    
