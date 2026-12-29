@@ -190,4 +190,16 @@ box.innerHTML=orders.map(o=>`
 }
 </script>
 </body>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const support = document.querySelector("#support");
+  if (support) {
+    support.innerHTML += `
+      <a href="https://t.me/shap_gem" target="_blank"
+         style="display:block;background:#d9b45b;color:#24123d;padding:14px;border-radius:12px;text-align:center;text-decoration:none;margin-top:15px">
+        ارتباط با پشتیبانی @shap_gem
+      </a>`;
+  }
+});
+      </script>
 </html>
