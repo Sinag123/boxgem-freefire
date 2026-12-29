@@ -201,37 +201,27 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
       </script>
-  <section id="payment" dir="rtl" style="background:#24123d;color:white;padding:22px;border-radius:16px;margin:20px 0;text-align:center">
-  <h2 style="color:#ffd45c">💳 پرداخت سفارش</h2>
+  <section id="payment" dir="rtl" style="background:#24123d;color:white;padding:22px;border-radius:16px;margin:20px;text-align:center">
+  <h2 style="color:#ffd45c">💳 شماره کارت پرداخت</h2>
 
-  <p>نام صاحب کارت:</p>
+  <p>👤 نام صاحب کارت:</p>
   <h3>نام صاحب کارت</h3>
 
   <p>شماره کارت:</p>
-  <h2 style="color:#ffd45c;direction:ltr">0000-0000-0000-0000</h2>
+  <h2 id="cardNumber" dir="ltr" style="color:#ffd45c">0000-0000-0000-0000</h2>
 
-  <p>پس از واریز، عکس رسید و کد سفارش خود را برای پشتیبانی بفرستید.</p>
+  <button onclick="navigator.clipboard.writeText(document.getElementById('cardNumber').innerText)"
+  style="background:#ffd45c;padding:13px 25px;border:0;border-radius:10px">
+  📋 کپی شماره کارت
+  </button>
 
-  <a href="https://t.me/shap_gem" target="_blank"
-     style="display:block;background:#ffd45c;color:#24123d;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold">
-    📸 ارسال عکس رسید پرداخت
-  </a>
-  </section>
-<section id="payment" dir="rtl" style="background:#24123d;color:white;padding:22px;border-radius:16px;margin:20px 0;text-align:center">
-  <h2 style="color:#ffd45c">💳 پرداخت سفارش</h2>
-
-  <p>نام صاحب کارت:</p>
-  <h3>نام صاحب کارت</h3>
-
-  <p>شماره کارت:</p>
-  <h2 style="color:#ffd45c;direction:ltr">0000-0000-0000-0000</h2>
-
-  <p>پس از واریز، عکس رسید و کد سفارش خود را برای پشتیبانی بفرستید.</p>
+  <p>بعد از پرداخت، عکس رسید و کد سفارش را ارسال کنید.</p>
 
   <a href="https://t.me/shap_gem" target="_blank"
-     style="display:block;background:#ffd45c;color:#24123d;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold">
-    📸 ارسال عکس رسید پرداخت
+  style="display:block;background:#ffd45c;color:#24123d;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold">
+  📸 ارسال رسید به پشتیبانی
   </a>
+</section>
 </section>
   
 </html>
