@@ -288,6 +288,35 @@ async function submitOrder(){
 
 renderProducts();
 </script>
+<script>
+const RECEIPT_SERVER = "https://boxgem-freefire.onrender.com";
 
+async function sendReceipt(order, file) {
+  const formData = new FormData();
+  formData.append("order_id", order.order_id);
+  formData.append("customer_name", order.customer_name);
+  formData.append("ff_uid", order.ff_uid);
+  formData.append("product", order.product);
+  formData.append("photo", file);
+
+  try {
+    const response = await fetch(RECEIPT_SERVER + "/receipt", {
+      method: "POST",
+      body: formData
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error("ارسال ناموفق");
+    }
+
+    alert("رسید برای پشتیبانی ارسال شد ❤️");
+  } catch (error) {
+    alert("ارسال رسید ناموفق بود. دوباره تلاش کن.");
+  }
+}
+</script>
 </body>
+ <script>
 </html>
